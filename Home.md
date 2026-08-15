@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="en/API-Reference"><img src="https://img.shields.io/badge/API-English-blue" alt="English API"/></a>
-  <a href="zh/API-Reference"><img src="https://img.shields.io/badge/API-中文-green" alt="中文 API"/></a>
+  <a href="API-Reference"><img src="https://img.shields.io/badge/API-English-blue" alt="English API"/></a>
+  <a href="API-Reference-zh"><img src="https://img.shields.io/badge/API-中文-green" alt="中文 API"/></a>
 </p>
 
 ---
@@ -22,8 +22,8 @@ the plugin's **source API** (exported types, constants and functions), organized
 
 ## Documentation / 文档
 
-- [English API Reference](en/API-Reference) — 英文接口文档
-- [中文接口文档](zh/API-Reference) — Chinese API Reference
+- [English API Reference](API-Reference) — 英文接口文档
+- [中文接口文档](API-Reference-zh) — Chinese API Reference
 
 ## Related / 相关链接
 
