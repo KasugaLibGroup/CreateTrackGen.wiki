@@ -20,6 +20,11 @@ sets from left rail / right rail / tie parts plus gauge &amp; height parameters 
 shapes, converting gauge to Create's curve scale constant, and exporting in 4 modes. This wiki documents
 the plugin's **source API** (exported types, constants and functions), organized by module.
 
+## Tool Guides / 工具使用
+
+- [Tool Guides](tool-guides) — English usage guide for each `Tools` menu entry (every button &amp; field)
+- [工具使用指南](tool-guides-zh) — 每个 `工具` 菜单项的用法（每个按钮、输入框的用途）
+
 ## Documentation / 文档
 
 - [English API Reference](API-Reference) — 英文接口文档

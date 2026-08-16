@@ -1,6 +1,16 @@
 ## Navigation
 
 - [Home](Home)
+- [Tool Guides](tool-guides)
+  - [Generate Example Rail](tool-example-rail) · [Generate Example Tie](tool-example-tie)
+  - [Generate Create Tracks](tool-generate)
+  - [Track Gauge Converter](tool-gauge)
+  - [Export Track Models](tool-export)
+- [工具使用指南](tool-guides-zh)
+  - [生成示例钢轨](tool-example-rail-zh) · [生成示例枕木](tool-example-tie-zh)
+  - [机械动力轨道生成](tool-generate-zh)
+  - [轨距换算](tool-gauge-zh)
+  - [导出轨道模型](tool-export-zh)
 - [English API Reference](API-Reference)
   - [Logic: types](logic-types)
   - [Logic: gauge](logic-gauge)
