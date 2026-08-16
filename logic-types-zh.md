@@ -168,6 +168,8 @@ export interface ShapeSpec {
 	id: string;     // TrackShape 标识，如 'x_ortho'、'diag'、'ascending_south'
 	name: string;   // 展示名（Group 名）
 	cubes: CubeSpec[];
+	meshes?: MeshSpec[];  // 零件贡献的 mesh 几何，与 cube 一样摆放/旋转进每个方向形状
+	                      //（纯 mesh 零件也因此出现在所有方向形状里，而不只在基础分组）
 }
 ```
 

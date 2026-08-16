@@ -128,6 +128,21 @@ rotateY/rotateX 叠加时不会互相覆盖。带自身 rotation 的 cube 原样
 export function bakeRotateY90(cubes: CubeSpec[], center: Vec3): CubeSpec[];
 ```
 
+## Mesh 变换
+
+`cloneMesh` / `translateMesh` / `liftMesh` / `rotateMesh` 作用于 `MeshSpec`（世界坐标烘焙顶点）。
+`rotateMesh` 把绕枢轴的旋转烘焙进顶点位置（`world′ = pivot + R·(world−pivot)`，origin 置空）——
+因为 Blockbench 渲染 mesh 是 `origin + R(rotation)·vertices`，与 cube 约定（Minecraft 绕 cube 的
+origin 旋转、隐含 −origin）不同，所以不能像 cube 那样用 mesh 的 rotation 字段表达形状组旋转。
+生成器用它把零件的 mesh 组摆放/旋转进每个方向形状。
+
+```ts
+export function cloneMesh(mesh: MeshSpec): MeshSpec;
+export function translateMesh(mesh: MeshSpec, offset: Vec3): MeshSpec;
+export function liftMesh(mesh: MeshSpec, dy: number): MeshSpec;
+export function rotateMesh(mesh: MeshSpec, rot: Vec3, pivot: Vec3): MeshSpec;
+```
+
 
 ---
 

@@ -212,7 +212,7 @@ export function scopeTextureKeys(part: PartModel, prefix: string): PartModel;
 
 Decides the new workspace's model format from whether any part contains mesh groups:
 
-- any part has mesh → `'generic'` (free model, the only one that can hold mesh groups)
+- any part has mesh → `'free'` (the free model, the only format that can hold mesh groups)
 - all cubes → Java block/item model (`java_item` if the current project is `java_item`, else `java_block`)
 
 ```ts

@@ -174,6 +174,8 @@ export interface ShapeSpec {
 	id: string;     // TrackShape id, e.g. 'x_ortho', 'diag', 'ascending_south'
 	name: string;   // display name (Group name)
 	cubes: CubeSpec[];
+	meshes?: MeshSpec[];  // mesh geometry contributed by the parts, placed/rotated like the cubes
+	                      // (so mesh-only parts also appear in every directional shape)
 }
 ```
 

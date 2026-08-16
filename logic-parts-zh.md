@@ -239,7 +239,7 @@ export function scopeTextureKeys(part: PartModel, prefix: string): PartModel;
 
 根据输入零件是否含 mesh 组决定新工作区的模型格式：
 
-- 任一零件含 mesh → `'generic'`（自由模型，只有它能容纳 mesh 组）
+- 任一零件含 mesh → `'free'`（自由模型，唯一能容纳 mesh 组的格式）
 - 全为 cube → Java 方块/物品模型（当前项目为 `java_item` 则用 `java_item`，否则 `java_block`）
 
 ```ts

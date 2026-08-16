@@ -109,6 +109,23 @@ Direction mapping (−90° about Y): north→east, south→west, east→south, w
 export function bakeRotateY90(cubes: CubeSpec[], center: Vec3): CubeSpec[];
 ```
 
+## Mesh transforms
+
+`cloneMesh` / `translateMesh` / `liftMesh` / `rotateMesh` operate on `MeshSpec` (world-space baked
+vertices). `rotateMesh` bakes a rotation about a pivot into the vertex positions
+(`world′ = pivot + R·(world − pivot)`, origin cleared) — required because Blockbench renders a mesh as
+`origin + R(rotation)·vertices`, which differs from the cube convention (Minecraft rotates a cube about
+its origin with an implicit `−origin`), so a shape's group rotation cannot be expressed via the mesh's
+rotation field with world-space vertices. Used by the generator to place/rotate the parts' mesh groups
+into every directional shape.
+
+```ts
+export function cloneMesh(mesh: MeshSpec): MeshSpec;
+export function translateMesh(mesh: MeshSpec, offset: Vec3): MeshSpec;
+export function liftMesh(mesh: MeshSpec, dy: number): MeshSpec;
+export function rotateMesh(mesh: MeshSpec, rot: Vec3, pivot: Vec3): MeshSpec;
+```
+
 
 ---
 

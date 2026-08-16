@@ -191,9 +191,15 @@ expressed via rotation:
 - no `cross_d1_zo` / `cross_d2_zo`: cross xo/zo directions come from `cross_d1_xo` / `cross_d2_xo`
   (both "diagonal + Z straight") via 90° rotations
 
+Each shape carries both `cubes` and (when the parts have mesh groups) `meshes` — the parts' mesh
+geometry is placed/rotated exactly like the cubes, so mesh-only parts (e.g. OBJ rail/tie imports) also
+appear in every directional shape, not just the base groups. Mesh rotations are baked into the vertices
+(`rotateMesh`) because Blockbench renders a mesh as `origin + R·vertices` (no implicit −origin like
+cubes).
+
 The curve-rendering base groups `tie` / `segment_left` / `segment_right` are created separately by
 buildBaseParts. The whole-model Y offset (`wholeModelYOffset`) is applied here uniformly (translating
-rotation pivots too), keeping all shapes consistent.
+rotation pivots too, lifting both cubes and meshes), keeping all shapes consistent.
 
 ```ts
 export function allShapes(cfg: TrackConfig, opts?: GeneratorOptions): ShapeSpec[];

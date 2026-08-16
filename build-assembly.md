@@ -35,11 +35,13 @@ export function buildBaseParts(
 ## `buildAllShapes(shapes, textureByKey?)`
 
 Generates all shapes under a parent Group (named after the current workspace, default `'track'`). Each
-shape is one child Group (named by `TrackShape` id). When the output workspace is a Java Block/Item
-model, the whole geometry is translated to xz (8,8) so the model stays symmetric about the canvas
-center (inverse of the import normalization). With `textureByKey` set, the parts' source textures are
-applied to the corresponding cube faces (left/right/tie each get their own texture). Returns the parent
-Group.
+shape is one child Group (named by `TrackShape` id) holding its cubes **and the parts' mesh groups**
+(`specToMesh` — the official `new Mesh + addVertices + addFaces(new MeshFace)` API, same as Blockbench's
+OBJ importer; vertices:{} is required or the Mesh constructor adds a default 2×2×2 cube). When the
+output workspace is a Java Block/Item model, the whole geometry is translated to xz (8,8) so the model
+stays symmetric about the canvas center (inverse of the import normalization). With `textureByKey` set,
+the parts' source textures are applied to the corresponding cube/mesh faces (left/right/tie each get
+their own texture). Returns the parent Group.
 
 ```ts
 export function buildAllShapes(shapes: ShapeSpec[], textureByKey?: Map<string, Texture>): Group;

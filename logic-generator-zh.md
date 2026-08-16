@@ -181,8 +181,14 @@ export interface ShapeDef {
 - 不生成 `cross_d1_zo` / `cross_d2_zo`：cross 的 xo/zo 方向都由 `cross_d1_xo` / `cross_d2_xo`
   （都是「斜轨 + Z 直轨」）经 90° 旋转表达
 
+每种形状同时带 `cubes` 与（零件有 mesh 组时的）`meshes` —— 零件的 mesh 几何与 cube 一样摆放/旋转进
+每个方向形状，纯 mesh 零件（如 OBJ 导入的钢轨/枕木）也因此出现在所有方向形状里，而不只在基础分组。
+mesh 旋转烘焙进顶点（`rotateMesh`），因为 Blockbench 渲染 mesh 是 `origin + R·vertices`（不像 cube
+有隐含的 −origin）。
+
 弯道渲染基础分组 `tie` / `segment_left` / `segment_right` 由 buildBaseParts 单独创建。
-整体 Y 偏移（`wholeModelYOffset`）在此统一施加（连旋转枢轴一起平移），保证各形状行为一致。
+整体 Y 偏移（`wholeModelYOffset`）在此统一施加（连旋转枢轴一起平移，cube 与 mesh 一起抬升），保证各
+形状行为一致。
 
 ```ts
 export function allShapes(cfg: TrackConfig, opts?: GeneratorOptions): ShapeSpec[];

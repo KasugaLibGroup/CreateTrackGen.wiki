@@ -32,9 +32,11 @@ export function buildBaseParts(
 ## `buildAllShapes(shapes, textureByKey?)`
 
 生成全部形状，挂到父 Group（名字 = 当前工作区名，默认 `'track'`）下。每个形状一个子 Group
-（按 `TrackShape` id 命名）。输出工作区为 Java Block/Item 时，把整体几何平移到 xz 平面 (8,8) 处，
-保证模型关于画布中心的对称性（同导入时的归一化约定）。`textureByKey` 非空时，把零件源纹理应用到
-对应 cube 的面（左轨/右轨/枕木各自贴自己的纹理）。返回父 Group。
+（按 `TrackShape` id 命名），内含其 cube **与零件的 mesh 组**（`specToMesh` 走官方 `new Mesh +
+addVertices + addFaces(new MeshFace)` API，同 Blockbench 的 OBJ 导入器；必须传 `vertices:{}`，否则
+Mesh 构造器会塞一个默认 2×2×2 方块）。输出工作区为 Java Block/Item 时，把整体几何平移到 xz 平面
+(8,8) 处，保证模型关于画布中心的对称性（同导入时的归一化约定）。`textureByKey` 非空时，把零件源
+纹理应用到对应 cube/mesh 的面（左轨/右轨/枕木各自贴自己的纹理）。返回父 Group。
 
 ```ts
 export function buildAllShapes(shapes: ShapeSpec[], textureByKey?: Map<string, Texture>): Group;

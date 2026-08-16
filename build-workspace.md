@@ -13,8 +13,8 @@ new standalone workspace (model tab):
 Creates the output workspace and imports the part textures, returning a "source texture key → Texture"
 map.
 
-- creates the workspace with the given format: pass `'generic'` (free model) when a part has mesh
-  groups, otherwise Java block/item model
+- creates the workspace with the given format: pass `'free'` (the free model, the only format that can
+  hold mesh groups) when a part has mesh groups, otherwise Java block/item model
 - sets the workspace name and texture resolution
 - removes the new workspace's default blank texture, then imports the parts' source textures
   (deduplicated by source)
