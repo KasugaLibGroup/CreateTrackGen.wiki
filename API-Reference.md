@@ -18,16 +18,11 @@
 # create_track_gen API Reference (English)
 
 A Blockbench plugin that generates Create Mod track model sets from three part models
-(**left rail / right rail / tie**) plus track gauge, height, and whole-model Y offset,
-producing the 9 track shapes and exporting them in 4 modes.
+(**left rail / right rail / tie**) plus track gauge, height, and whole-model Y offset — producing the
+11 track shapes and exporting them in 4 modes.
 
-This document covers only the **exported API** of the source (types, constants, functions).
-For usage instructions (each `Tools` menu entry, its buttons &amp; fields) see the [Tool Guides](tool-guides)
-or the [GitHub repository](https://github.com/KasugaLibGroup/CreateTrackGen).
-
-> **Note on this English reference:** entries whose behavior is fully inferable from the
-> symbol name alone are omitted for brevity (e.g. unit-conversion helpers). The complete
-> per-symbol reference is available in the [Chinese version](API-Reference-zh).
+This document covers only the **exported API** (types, constants, functions). For usage instructions
+(each `Tools` menu entry) see the [Tool Guides](tool-guides).
 
 ## Layered structure
 
@@ -75,7 +70,7 @@ Parts (.bbmodel / selected tab elements)
 PartModel ──(normalized)──► src/logic/parts.ts
       │
       │  src/logic/transform.ts (translate/rotate/mirror/bake)
-      │  src/logic/generator.ts (9 shape assembly)
+      │  src/logic/generator.ts (11 shape assembly)
       ▼
 ShapeSpec[] / TrackConfig
       │  src/logic/export.ts (name mapping + blockstates + serialization)

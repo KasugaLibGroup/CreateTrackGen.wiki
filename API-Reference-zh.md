@@ -18,10 +18,10 @@
 # create_track_gen 接口文档（中文版）
 
 Blockbench 插件，根据 **左轨 / 右轨 / 枕木** 三个零件模型与轨距、轨道高度、整体 Y 偏移等参数，
-自动生成符合机械动力（Create Mod）轨道规范的 9 种轨道形状，并支持 4 种模式导出。
+自动生成符合机械动力（Create Mod）轨道规范的 11 种轨道形状，并支持 4 种模式导出。
 
 本文档只覆盖 **源码导出的 API**（类型、常量、函数），不包含使用说明——每个 `工具` 菜单项的用法
-（各按钮、输入框的用途）见[工具使用指南](tool-guides-zh)。
+见[工具使用指南](tool-guides-zh)。
 
 ## 分层结构
 
@@ -69,7 +69,7 @@ Blockbench 插件，根据 **左轨 / 右轨 / 枕木** 三个零件模型与轨
 PartModel ──(归一化)──► src/logic/parts.ts
       │
       │  src/logic/transform.ts（平移/旋转/镜像/烘焙）
-      │  src/logic/generator.ts（9 种形状组装）
+      │  src/logic/generator.ts（11 种形状组装）
       ▼
 ShapeSpec[] / TrackConfig
       │  src/logic/export.ts（命名映射 + blockstates + 序列化）

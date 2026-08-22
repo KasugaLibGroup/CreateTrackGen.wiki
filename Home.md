@@ -15,15 +15,15 @@
 
 ---
 
-Welcome to the **Create Track Generator** wiki. This Blockbench plugin generates Create Mod track model
-sets from left rail / right rail / tie parts plus gauge &amp; height parameters — producing 9 track
-shapes, converting gauge to Create's curve scale constant, and exporting in 4 modes. This wiki documents
-the plugin's **source API** (exported types, constants and functions), organized by module.
+Welcome to the **Create Track Generator** wiki — a Blockbench plugin that generates Create Mod track
+model sets from left rail / right rail / tie parts plus gauge &amp; height parameters: 11 track shapes,
+gauge → Create's curve scale constant, 4-mode export. This wiki documents the plugin's **source API**
+(types, constants, functions) by module.
 
 ## Tool Guides / 工具使用
 
-- [Tool Guides](tool-guides) — English usage guide for each `Tools` menu entry (every button &amp; field)
-- [工具使用指南](tool-guides-zh) — 每个 `工具` 菜单项的用法（每个按钮、输入框的用途）
+- [Tool Guides](tool-guides) — usage guide for each `Tools` menu entry
+- [工具使用指南](tool-guides-zh) — 每个 `工具` 菜单项的用法
 
 ## Documentation / 文档
 

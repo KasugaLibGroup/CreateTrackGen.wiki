@@ -6,15 +6,11 @@ The decoupling hub between the logic layer and Blockbench. Zero dependencies —
 
 ### `Vec3`
 
-A 3D vector.
-
 ```ts
 export type Vec3 = [number, number, number];
 ```
 
 ### `CubeFaceDirection`
-
-A block-face direction.
 
 ```ts
 export type CubeFaceDirection = 'north' | 'south' | 'east' | 'west' | 'up' | 'down';
@@ -24,10 +20,10 @@ export type CubeFaceDirection = 'north' | 'south' | 'east' | 'west' | 'up' | 'do
 
 ### `SourceTexture`
 
-A source texture extracted from a `.bbmodel` or the current project, to be imported into the new
-workspace and applied to the corresponding faces. `key` is a unique id inside the source model
-(the `.bbmodel` texture id, or the current project's texture UUID); face `texture` references in
-`CubeSpec` use this key, which the assembly layer maps to the imported `Texture`.
+A source texture extracted from a `.bbmodel` / the current project, imported into the new workspace and
+applied to the matching faces. `key` is a unique id inside the source model (the `.bbmodel` texture id,
+or the current project's texture UUID); `CubeSpec` face `texture` references use this key, which the
+assembly layer maps to the imported `Texture`.
 
 ```ts
 export interface SourceTexture {
@@ -53,9 +49,8 @@ export interface FaceSpec {
 
 ### `MeshFaceSpec`
 
-A mesh-group face: a list of vertex ids plus UV and the source texture key. `uv` is passed straight
-through from the `.bbmodel` / Blockbench raw structure (vertex UV list, array or object) and handed
-back to Blockbench unchanged when the Mesh is created.
+A mesh-group face: vertex ids + UV + the source texture key. `uv` is passed straight through from the
+raw `.bbmodel` structure (per-vertex UV, array or object) and handed back to Blockbench unchanged.
 
 ```ts
 export interface MeshFaceSpec {
@@ -70,9 +65,8 @@ export interface MeshFaceSpec {
 
 ### `CubeSpec`
 
-A platform-independent cube description, mirroring Blockbench's `ICubeOptions`
-from/to/rotation/origin/faces. `from`/`to` are the box's two opposite corners (px); `rotation` is the
-3-axis rotation about `origin` (degrees).
+A platform-independent cube description mirroring Blockbench's `ICubeOptions`. `from`/`to` are the two
+opposite corners (px); `rotation` is the 3-axis rotation about `origin` (degrees).
 
 ```ts
 export interface CubeSpec {
@@ -87,8 +81,7 @@ export interface CubeSpec {
 
 ### `MeshSpec`
 
-A mesh-group element: vertex id → position, face id → face. `.bbmodel` elements with
-`type: 'mesh'` (as opposed to `'cube'` volume groups).
+A mesh-group element (`.bbmodel` `type: 'mesh'`): vertex id → position, face id → face.
 
 ```ts
 export interface MeshSpec {
@@ -104,16 +97,14 @@ export interface MeshSpec {
 
 ### `PartModel`
 
-A part model: the element collection parsed from a `.bbmodel` or the current project.
-Normalization contract: bottom face y = 0, track lateral centerline x = 0.
-`cubes` are the volume elements (used to build track shapes); `meshes` are mesh-group elements
-(used only for the workspace base groups, not for track shapes).
+A part parsed from a `.bbmodel` / the current project. Normalization contract: bottom face y = 0, track
+lateral centerline x = 0. `cubes` build the track shapes; `meshes` only the workspace base groups.
 
 ```ts
 export interface PartModel {
 	cubes: CubeSpec[];
 	meshes?: MeshSpec[];          // mesh elements (type='mesh'); present ⇔ part contains mesh groups
-	hasMesh?: boolean;            // whether the part has mesh groups (decides free-model workspace)
+	hasMesh?: boolean;            // decides free-model workspace
 	bbox: { min: Vec3; max: Vec3 }; // normalized bounding box (cubes + mesh vertices)
 	xMid: number;                 // lateral centerline x (≈0 after normalization)
 	textureSize?: [number, number]; // texture resolution [w, h] (px). Must match across all 3 parts
@@ -125,16 +116,10 @@ export interface PartModel {
 
 ### `PortalConfig`
 
-Optional portal configuration; the two textures are independently optional.
-
-- When `trackTexture` (portal_track) is set, the teleport shape applies it to the track/tie;
-  otherwise the parts' own default textures are used.
-- When `mipTexture` (portal_track_mip) is set, two overlay cubes (`teleport_left` / `teleport_right`)
-  wrap the left/right halves of the ties (excluding the rails) and are textured with it; otherwise no
-  overlay cubes are generated.
-
-Structure follows Create's original teleport.json — the whole model uses portal_track, the two
-overlays (left cube5 / right cube6) use the mip.
+Optional portal configuration; the two textures are independently optional. `trackTexture` (portal_track)
+textures the teleport track/tie (default: the parts' own textures); `mipTexture` (portal_track_mip)
+generates the two overlay cubes `teleport_left` / `teleport_right` wrapping each half of the ties
+(excluding the rails) (default: none). Structure follows Create's original teleport.json.
 
 ```ts
 export interface PortalConfig {
@@ -167,7 +152,8 @@ export interface TrackConfig {
 
 ### `ShapeSpec`
 
-The generated result for one track shape.
+The generated result for one track shape. `meshes` places the parts' mesh geometry like the cubes, so
+mesh-only parts also appear in every directional shape.
 
 ```ts
 export interface ShapeSpec {
@@ -175,10 +161,8 @@ export interface ShapeSpec {
 	name: string;   // display name (Group name)
 	cubes: CubeSpec[];
 	meshes?: MeshSpec[];  // mesh geometry contributed by the parts, placed/rotated like the cubes
-	                      // (so mesh-only parts also appear in every directional shape)
 }
 ```
-
 
 ---
 
